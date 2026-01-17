@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Record Placement</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Record Placement</h1>
+    <form method="POST">
+        <label>Student: 
+            <select name="student_id" required>
+                {% for s in students %}
+                    <option value="{{ s.student_id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Company: 
+            <select name="company_id" required>
+                {% for c in companies %}
+                    <option value="{{ c.company_id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Job: 
+            <select name="job_id" required>
+                {% for j in jobs %}
+                    <option value="{{ j.job_id }}">{{ j.title }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Placement Date (YYYY-MM-DD): <input type="date" name="date" required></label><br>
+        <button type="submit">Record</button>
+    </form>
+    <a href="/">Back</a>
+    </div>
+</body>
+</html>

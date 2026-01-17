@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>View Placements</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>Placements</h1>
+        {% if Placements %}
+            <ul>
+                {% for p in Placements %}
+                    <li>{{ p }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No Placements yet.</p>
+        {% endif %}
+        <a href="/">Back</a>
+        </div>
+    </body>
+</html>

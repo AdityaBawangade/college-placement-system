@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Job</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Post Job</h1>
+    <form method="POST">
+        <label>Job ID: <input type="text" name="job_id" required></label><br>
+        <label>Company: 
+            <select name="company_id" required>
+                {% for c in companies %}
+                    <option value="{{ c.company_id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Job Title: <input type="text" name="title" required></label><br>
+        <label>Requirements (comma-separated): <input type="text" name="requirements"></label><br>
+        <button type="submit">Post</button>
+    </form>
+    <a href="/">Back</a>
+    </div>
+</body>
+</html>

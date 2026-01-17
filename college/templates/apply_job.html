@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Job</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Apply for Job</h1>
+    <form method="POST">
+        <label>Student: 
+            <select name="student_id" required>
+                {% for s in students %}
+                    <option value="{{ s.student_id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <label>Job: 
+            <select name="job_id" required>
+                {% for j in jobs %}
+                    <option value="{{ j.job_id }}">{{ j.title }} at {{ j.company.name }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
+        <button type="submit">Apply</button>
+    </form>
+    <a href="/">Back</a>
+    </div>
+</body>
+</html>
